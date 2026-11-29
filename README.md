@@ -60,10 +60,10 @@ portfolio-knowledge-base/
 ├── 05-channels/               ← Airbnb / VRBO / Booking.com / direct exports
 ├── 06-housekeeping-maintenance/   ← SOPs, vendor list, work orders, inspections
 ├── 07-finance-trust/          ← trust ledger, payouts, taxes, P&L
-├── 08-guests/                 ← guests, reviews, NPS, helpdesk transcripts
+├── 08-guests/                 ← guests, reviews, NPS, helpdesk transcripts, whatsapp/ (opt-ins, templates, results), surveys/
 ├── 09-meeting-notes/          ← team notes, decisions, owner meetings
 ├── 10-msg2ai-export/          ← generated JSON for hello.msg2ai.xyz
-└── 11-web/                    ← direct-booking site repos, deploys
+└── 11-web/                    ← direct-booking site repos, deploys, bizplug/ (plug-in files)
 ```
 
 ### Bootstrap from your Airbnb host profile or direct-booking site (Firecrawl)
@@ -140,6 +140,9 @@ git clone https://github.com/msg2ai/vacationrental-team-skills.git ~/.claude/ski
 | "Schedule today's turnovers — flag same-day-flip risk" | Housekeeping & Maintenance | Today's turnover sheet sorted by route, with risk-flagged units |
 | "Reconcile last week's trust account" | Finance & Trust | A 3-way reconciliation, variances surfaced and explained |
 | "Set up the AI Ambassador concierge for unit 12" | Guest Experience | A configured response set covering 30 questions in 7 languages |
+| "Set up WhatsApp pre-arrival messages with opt-in and templates" | Guest Experience | A consented WhatsApp sequence (T-7 to T+5): template specs, triggers, audiences, quiet hours, ready for WhatsApp Campaigns |
+| "Send a post-stay WhatsApp survey and route unhappy guests" | Guest Experience | NPS and mid-stay survey definitions; 9–10 get the review link, 0–6 get a person first |
+| "Put our homes in ChatGPT and Claude" | Vibe Coder | A BizPlug Vacation Rentals plug-in: homes, rates, local picks, area and house guides, optional signed direct offers |
 | "Build the direct-booking site for our portfolio" | Vibe Coder | A live Vercel preview URL with property pages, search, owner lead form |
 
 **Skills also work together.** When you ask the General Manager for the monthly investor briefing, it pulls KPIs from Reservations, payouts from Finance, and listing health from Marketing — you don't coordinate, they share context.
@@ -148,7 +151,7 @@ git clone https://github.com/msg2ai/vacationrental-team-skills.git ~/.claude/ski
 
 ## The Guest Experience skill
 
-This skill is different from the others. It runs on a live tool:
+This skill is different from the others. It also runs the WhatsApp side of the guest journey: consent and opt-in records, approved message templates, triggers and audiences (with [WhatsApp Campaigns](https://wa-campaigns.com)), and WhatsApp surveys with routing (with WhatsApp Surveys). WhatsApp messages go only to guests who opted in, and a person always speaks to an unhappy guest before any review is discussed. Marketing & Distribution supplies the offers, and the Vibe Coder turns the concierge content into a BizPlug plug-in for ChatGPT and Claude (never with door codes or passwords). It runs on a live tool:
 
 **[AI Ambassador for Vacation Rentals](https://ai-ambassador.xyz/vacation-rentals)** — SMS / WhatsApp guest concierge. No app download. 30-second responses. 126 languages. Single dashboard managing the whole portfolio. Handles the 30 most-asked guest questions automatically (Wi-Fi, parking, trash, hot tub, local restaurants, ...) so your team focuses on the 5% that actually need a human. Performance reference points: 98% guest satisfaction, 35–60% reduction in front-desk call volume, 15–25% upsell-revenue lift per guest, 90% no-show reduction, 15+ weekly hours saved on guest comms.
 
@@ -182,6 +185,8 @@ Building AI infrastructure for vacation rentals, events, and B2B operations.
 
 - **[msg2ai.xyz](https://msg2ai.xyz)** — MSG2AI, the parent company
 - **[AI Ambassador for Vacation Rentals](https://ai-ambassador.xyz/vacation-rentals)** — SMS/WhatsApp guest concierge for short-term-rental portfolios
+- **[WhatsApp Campaigns](https://wa-campaigns.com)** — WhatsApp broadcasts and triggered messages (used by Guest Experience, optional)
+- **BizPlug** — a ChatGPT and Claude plug-in per industry, including Vacation Rentals (built by the Vibe Coder, optional)
 - **[ActionNotes](https://actionnotes.ai)** — AI-powered session and meeting capture
 - **[Conference Team Skills](https://github.com/msg2ai/conference-team-skills)** — sister project: 8 Claude skills for conference organizing teams
 - **Contact:** [bart@msg2ai.xyz](mailto:bart@msg2ai.xyz)
