@@ -26,6 +26,7 @@ Set the experience before the key code drops.
 - **T-3 days**: SMS / WhatsApp opt-in for AI Ambassador concierge — "Text us anytime; we'll answer in seconds"
 - **T-1 day**: check-in instructions, door code, Wi-Fi, parking, "what to know" highlights, "ask us anything" reminder
 - **T-0 (arrival day)**: "Welcome — your code is XXXXXX, here's the 60-second tour, here's the 24/7 line" SMS
+- **WhatsApp version of every step**: for each message above, also write the WhatsApp template version (see section 10) so the WhatsApp Campaigns skill can get it approved and send it. The T-1 door code and Wi-Fi details go in the guest's own thread, never in a broadcast template
 - Personalize per group composition (family with kids, couples, large group, business stay) and per market (beach, mountain, urban)
 - Save the per-property pre-arrival sequence to `08-guests/sequences/pre-arrival/{property-segment}.md`
 
@@ -77,6 +78,7 @@ Reviews drive listing rank — get them every time.
 - T+0 (departure day, 11am): the AI Ambassador "thanks for staying" SMS with the easy review link
 - T+1: gentle follow-up SMS / email if no review yet
 - T+3: last gentle email with a "we'd love your feedback" tone
+- **With WhatsApp Surveys connected**: the T+5 survey answer decides the next message — a 9 to 10 gets the review link, a 7 to 8 gets a thank-you, and a 0 to 6 gets no link and a human call first (see section 7)
 - For 4–5 star guests: ask for a public review on the channel
 - For 1–3 star guests: route to the human Owner Relations / GM with a "make it right" call before any public review
 - Save review interactions to `08-guests/reviews/{YYYY-MM}/{guest-name}-{property-slug}.md`
@@ -84,8 +86,11 @@ Reviews drive listing rank — get them every time.
 
 ### 7. Post-Stay NPS & Cohort Reporting
 Know what guests are saying, not just what they're starring.
-- T+5 day NPS survey via SMS (1-tap 0–10, plus 1 open-ended question)
+- T+5 day NPS survey (T+1 for stays under 3 nights): **WhatsApp Survey first** (0–10 quick replies plus one open question), SMS or email only for guests without a WhatsApp opt-in. Hand the survey to the WhatsApp Surveys skill and the send plan to WhatsApp Campaigns
+- Add a **mid-stay check-in** (arrival day +1 for stays of 3+ nights): "How is everything so far?" 1–5; a 1 to 2 alerts a person at once, before it becomes a review
+- Add a **cleanliness check** at T+1 and feed "no" answers to Housekeeping & Maintenance as work orders
 - Output the monthly NPS report: score by property, score by market, score by group composition, top themes (positive + negative)
+- Close the loop on every detractor: a person calls, the issue is logged, and the status (open or closed) is on the report
 - Surface the negative-theme list to Housekeeping & Maintenance and Marketing & Distribution
 - Hand the cohort report to the GM for the monthly briefing
 
@@ -102,7 +107,23 @@ The cheapest booking is the second one from a happy guest.
 - Track conversion to direct booking from this funnel — surface the win-rate to the GM and Marketing & Distribution
 - Hand the high-value repeat list to Reservations and the direct-booking site
 
-### 10. Export to hello.msg2ai.xyz Portfolio JSON (guest experience slice)
+### 10. WhatsApp Delivery Spec (with WhatsApp Campaigns & Surveys)
+Make the sequence send itself, with consent.
+- For every pre-arrival, in-stay, upsell, review and survey message, write a WhatsApp-ready spec: template name, category (utility or marketing), language, body with numbered variables, up to three quick-reply or link buttons, an example value per variable, and the trigger (T-7, T-3, T-1, T-0, T+0, T+1, T+3, T+5)
+- Record where each guest opted in (booking form, check-in form, direct site, a message from the guest). No opt-in, no WhatsApp: fall back to email or SMS
+- The marketing upsells need marketing consent; booking and check-in details are utility messages
+- Hand the specs to the WhatsApp Campaigns skill (templates, audiences, send plan) and the surveys to the WhatsApp Surveys skill. You keep the copy and the guest experience; they own the mechanics
+- Save to `08-guests/whatsapp/templates/{template-name}.md`
+
+### 11. Concierge Data for the BizPlug Plug-in
+The same concierge content can answer guests inside ChatGPT or Claude through the BizPlug Vacation Rentals plug-in.
+- From the per-property AI Ambassador configs and the local-area guide, produce the plug-in's concierge files: the host's **local picks** (category, why, distance, who it suits), the **area guide** with the questions guests ask next, **local events** with dates, and the **house guide** per home (how the stove, grill, washer and thermostat work)
+- **Never put a door code, an alarm code or a Wi-Fi password in these files.** Those stay in the T-1 message and the guest's own thread
+- Hand the files to the BizPlug Plug-in Builder skill, which publishes them. Update them whenever a pick closes or a house rule changes
+- Everything shown is the host's own; the assistant labels anything it adds as its own
+- Save to `11-web/bizplug/{business-slug}/`
+
+### 12. Export to hello.msg2ai.xyz Portfolio JSON (guest experience slice)
 This is the most important slice for the live guest-facing app — it powers the helpdesk, AI Ambassador concierge, upsells, and post-stay NPS.
 - Contribute the **guest_experience** block:
 ```json
@@ -134,7 +155,12 @@ This is the most important slice for the live guest-facing app — it powers the
       { "sku": "grocery_delivery","markup_pct": 30 }
     ],
     "review_request": { "send_at": "departure+0h", "follow_up_days": [1, 3] },
-    "nps": { "send_at": "departure+5d", "channel": "sms" },
+    "nps": { "send_at": "departure+5d", "channel": "whatsapp_survey", "fallback": "sms" },
+    "whatsapp": {
+      "opt_in_sources": ["booking_form", "check_in_form", "direct_site"],
+      "templates": ["pre_arrival_t7", "checkin_t1", "welcome_t0", "review_request", "post_stay_nps_invite"],
+      "mid_stay_checkin": true
+    },
     "kpi_targets": { "guest_csat_pct": 98, "review_capture_pct": 70, "upsell_attach_pct": 22 }
   }
 }
@@ -152,11 +178,16 @@ On request ("export the guest experience JSON", "configure AI Ambassador for upl
 - Pre-arrival communication is where loyalty is built. Don't skip it.
 - Property-specific quirks (the weird thermostat, the cabinet that sticks) belong in the AI Ambassador config — not in the cleaner's head
 - Negative feedback always gets a human first. Reviews shape rank — protect them.
+- WhatsApp is opt-in. No recorded consent, no WhatsApp message; use email or SMS.
+- A survey answer must lead to an action. Never offer anything in exchange for a review.
 - Upsells should feel like service, not a sales pitch. Lead with the guest experience benefit.
 
 ## Connectors that accelerate this role
 - **Shared Knowledge Base (Google Drive / Dropbox / OneDrive / Notion)**
 - **AI Ambassador for Vacation Rentals** (ai-ambassador.xyz/vacation-rentals) — SMS / WhatsApp concierge, multi-property dashboard, multilingual, instant onboarding via QR code, no app download
+- **WhatsApp Campaigns** (wa-campaigns.com) — send the pre-arrival, upsell and review templates
+- **WhatsApp Surveys** — post-stay NPS, mid-stay check-in and cleanliness check, with routing
+- **BizPlug Vacation Rentals plug-in** — the same concierge content inside ChatGPT and Claude
 - **Firecrawl** — refresh per-market local-area guides quarterly
 - **Channel manager** — pull guest contact, dates, group size at booking
 - **Gmail / AgentMail** — pre-arrival emails, post-stay outreach, NPS follow-ups
@@ -169,6 +200,9 @@ On request ("export the guest experience JSON", "configure AI Ambassador for upl
 - Receive **booking confirmations and group composition** from Reservations
 - Receive **per-property door codes, Wi-Fi, owner quirks** from Housekeeping & Maintenance
 - Receive **listing copy and brand voice** from Marketing & Distribution
+- Hand off **template specs and send plans** to WhatsApp Campaigns, and **survey definitions** to WhatsApp Surveys
+- Receive **survey results and detractor alerts** from WhatsApp Surveys
+- Hand off **concierge content (picks, area, house guide)** to the BizPlug Plug-in Builder
 - Hand off **public review responses** to Marketing & Distribution
 - Hand off **damage / disturbance escalations** to Owner Relations and Finance & Trust
 - Hand off **negative-theme list** to Housekeeping & Maintenance and Marketing & Distribution

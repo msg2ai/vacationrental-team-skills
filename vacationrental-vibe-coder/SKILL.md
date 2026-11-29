@@ -87,6 +87,8 @@ Keep every site in version control with sane defaults.
 The hardest piece — make the search-and-book flow on the direct site as good as Airbnb.
 - Embed or proxy the channel-manager booking engine (most expose a JS widget or REST API)
 - For listings without a clean widget, build a custom search component: filter by market, beds, dates → shows real availability → opens a booking modal with Stripe Checkout + the channel-manager hold
+- **WhatsApp opt-in at booking**: add an unchecked, clearly worded WhatsApp consent box and a phone field in country format to the booking and lead forms; store the date, time and source with the booking and pass it to the Guest Experience skill. Add a click-to-chat WhatsApp button and a QR code to property pages that open the host's concierge
+- **Signed direct offers (Vacation Rental Protocol, optional)**: publish `/.well-known/vacation-rental.json` and a signed-offer endpoint that returns availability and an exact total for given dates and guests, valid for at most 15 minutes. Use Ed25519 keys; keep the private key in the host's environment only. This lets the BizPlug plug-in and AI agents quote your own direct price. Until it really signs offers, do not present it as live
 - Confirmation flows: trigger confirmation email + AI Ambassador welcome message via Guest Experience handoff
 
 ### 10. Polish & Performance
@@ -142,6 +144,8 @@ On request ("export the web JSON"):
 - **Resend / Postmark** — transactional email (booking confirmations, lead-form receipts)
 - **Twenty CRM / Zoho CRM** — owner lead form integration
 - **Auth.js** — owner-portal auth
+- **WhatsApp Campaigns** — opt-in capture and click-to-chat handoff
+- **BizPlug Vacation Rentals plug-in** — reads the signed direct offer from your site
 - **AI Ambassador** — confirmation message via the Guest Experience handoff
 - **hello.msg2ai.xyz** — upload destination for the web slice
 
@@ -152,6 +156,7 @@ On request ("export the web JSON"):
 - Receive **owner lead form spec** from Owner Relations
 - Hand off **the live preview URL** to Marketing & Distribution for review and campaign launch
 - Hand off **production URL** to all other skills for outreach and confirmations
+- Receive **the signed-offer endpoint spec** from the BizPlug Plug-in Builder; hand off **WhatsApp opt-in records** to Guest Experience and WhatsApp Campaigns
 - Hand off **lead-form submissions** to Owner Relations
 - Report **deploy status, domain readiness, Lighthouse scores** to the General Manager
 - Contribute the **web slice** to the hello.msg2ai.xyz portfolio JSON

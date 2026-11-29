@@ -15,6 +15,9 @@ const SKILL_FOLDERS = [
   "vacationrental-finance-trust",
   "vacationrental-guest-experience",
   "vacationrental-vibe-coder",
+  "vacationrental-whatsapp-campaigns",
+  "vacationrental-whatsapp-surveys",
+  "vacationrental-bizplug-plugin",
 ];
 
 function getSkillsDir() {
@@ -34,7 +37,7 @@ function getSkillsDir() {
 function printBanner() {
   console.log("");
   console.log("  Vacation Rental Team Skills for Claude");
-  console.log("  8 skills — one for every seat in your property mgmt office, plus a Vibe Coder for the direct-booking site");
+  console.log("  11 skills — every seat in your property mgmt office, a Vibe Coder, plus WhatsApp Campaigns, WhatsApp Surveys and a BizPlug plug-in builder");
   console.log("  Built by MSG2AI — https://msg2ai.xyz");
   console.log("");
 }
@@ -73,7 +76,7 @@ function cloneRepo(targetDir) {
 function printPostInstall(skillsDir) {
   console.log("");
   console.log("──────────────────────────────────────────────────────────");
-  console.log("  Done! 8 vacation-rental team skills are now installed.");
+  console.log("  Done! 11 vacation-rental team skills are now installed.");
   console.log("──────────────────────────────────────────────────────────");
   console.log("");
   console.log("  Skills:");
@@ -180,6 +183,9 @@ function list() {
   console.log("  vacationrental-finance-trust             Finance & Trust Accounting (Amelia)");
   console.log("  vacationrental-guest-experience          Guest Experience Lead (Lena)");
   console.log("  vacationrental-vibe-coder                Head of Web / Vibe Coder (Noor)");
+  console.log("  vacationrental-whatsapp-campaigns        WhatsApp Campaigns Lead (Camila)");
+  console.log("  vacationrental-whatsapp-surveys          WhatsApp Surveys & Feedback Lead (Daniel)");
+  console.log("  vacationrental-bizplug-plugin            BizPlug Plug-in Builder (Zara)");
   console.log("");
 
   const skillsDir = getSkillsDir();

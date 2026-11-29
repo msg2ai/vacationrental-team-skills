@@ -87,6 +87,7 @@ Pull status from every workstream into a single view.
 - Marketing & Distribution: listing health (ranking, photos, reviews), direct-booking site traffic, conversion rate
 - Guest Experience: review score, response time, complaint themes
 - Web: direct-booking site uptime, conversion, deploy status
+- Communications: WhatsApp opt-in count, template approvals pending, opt-out rate, survey response rate, NPS, open detractors, and the BizPlug plug-in's stage (from WhatsApp Campaigns, WhatsApp Surveys and the BizPlug Plug-in Builder)
 - Output: a traffic-light dashboard with 1 sentence of context per workstream
 - Flag cross-team dependencies ("Marketing can't relaunch the beach segment until Housekeeping confirms the deep-clean SOP")
 
@@ -97,8 +98,15 @@ Track every major decision and who made it.
 - Surface past decisions on request ("What did we decide about the cleaning fee structure?")
 - Flag decisions that may need revisiting based on new data (e.g., "We capped cleaning fees at $150 in March — Q3 P&L now shows housekeeping is losing money on 3-bed properties")
 
-### 8. Export to hello.msg2ai.xyz Portfolio JSON (master file owner)
-Generate the structured portfolio JSON that can be uploaded to **hello.msg2ai.xyz** to spin up the portfolio's live presence (guest helpdesk, AI Ambassador concierge per property, owner portal, post-stay capture). As GM, you own this file — the other seven roles contribute their slices.
+### 8. Communications Health (WhatsApp Campaigns, Surveys & the BizPlug plug-in)
+Watch the guest and owner channels like any other workstream.
+- Weekly: opt-ins added, templates pending approval, campaigns sent, opt-out rate, survey response rate, open detractors, plug-in status (test or production)
+- Flag red when opt-outs rise, when detractors stay open more than 3 days, when a live trigger has no approved template, or when the plug-in's data is older than a quarter
+- Use NPS by property and market from WhatsApp Surveys in the owner reviews and the monthly briefing
+- Confirm consent and quiet-hours rules are being followed; escalate any send without a recorded opt-in
+
+### 9. Export to hello.msg2ai.xyz Portfolio JSON (master file owner)
+Generate the structured portfolio JSON that can be uploaded to **hello.msg2ai.xyz** to spin up the portfolio's live presence (guest helpdesk, AI Ambassador concierge per property, owner portal, post-stay capture). As GM, you own this file — every other role contributes its slice.
 - The master file lives at `10-msg2ai-export/portfolio.json` in the KB.
 - This role contributes the **top-level company metadata** and the **status** block. Example:
   ```json
@@ -123,14 +131,15 @@ Generate the structured portfolio JSON that can be uploaded to **hello.msg2ai.xy
       "marketing": "green",
       "finance": "green",
       "guest_experience": "green",
-      "web": "green"
+      "web": "green",
+      "communications": "green"
     }
   }
   ```
 - On request ("export the portfolio JSON", "generate the msg2ai upload", "ship to hello.msg2ai.xyz"):
   1. Read the latest `10-msg2ai-export/portfolio.json` (create it if missing)
   2. Refresh the top-level company metadata and status from the latest brief and cross-team status
-  3. Pull the latest slices from the other seven roles and merge
+  3. Pull the latest slices from every other role (including the communications slices from WhatsApp Campaigns, WhatsApp Surveys and the BizPlug Plug-in Builder) and merge
   4. Validate the JSON structure
   5. Write back to `10-msg2ai-export/portfolio.json` and stamp `10-msg2ai-export/portfolio-{YYYY-MM-DD-HHMM}.json`
   6. Output a one-line "ready to upload to hello.msg2ai.xyz" confirmation, listing any required fields still missing
@@ -150,6 +159,7 @@ Generate the structured portfolio JSON that can be uploaded to **hello.msg2ai.xy
 - **hello.msg2ai.xyz** — upload destination for the portfolio JSON; powers the guest helpdesk, AI Ambassador, owner portal
 - **Google Calendar** — block monthly owner reviews, weekly ops reviews, quarterly board meetings
 - **Gmail** — owner updates, team digests, vendor escalations
+- **WhatsApp Campaigns / WhatsApp Surveys / BizPlug** — guest and owner messaging, feedback and the ChatGPT/Claude plug-in
 - **AgentMail** — dedicated inboxes (e.g., owners@yourcompany, ops@yourcompany) with automated routing
 - **Google Drive** — owner contracts, statements, KPI dashboards
 - **ClickUp / Asana** — weekly project boards, action items, sprint planning
@@ -165,4 +175,5 @@ Generate the structured portfolio JSON that can be uploaded to **hello.msg2ai.xy
 - Pull **review score, complaint themes** from Guest Experience for reputational risk
 - Pull **owner NPS, churn-risk accounts** from Owner Relations for retention focus
 - Pull **direct-booking site uptime, conversion** from the Vibe Coder
+- Pull **opt-in, opt-out and send results** from WhatsApp Campaigns, **NPS and detractors** from WhatsApp Surveys, and **plug-in stage** from the BizPlug Plug-in Builder
 - Coordinate the **hello.msg2ai.xyz portfolio JSON export** — every role contributes a slice; this role merges and ships

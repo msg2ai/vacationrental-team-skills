@@ -72,7 +72,16 @@ Run the new-owner sales pipeline.
 - Draft cold-outreach to high-fit prospects: existing self-managing hosts in your markets, local Realtor partners, HOA boards
 - When Twenty CRM / Zoho CRM is connected, sync the pipeline
 
-### 9. Export to hello.msg2ai.xyz Portfolio JSON (owners slice)
+### 9. WhatsApp Owner Notices & Satisfaction
+Owners read WhatsApp. Keep it useful, short and consented.
+- Get each owner's WhatsApp opt-in and preferred channel in the owner record. Without it, use email
+- Templates (written here, approved and sent by WhatsApp Campaigns): **statement ready** (a summary line and the link to the statement, never the numbers in a broadcast), **vacancy window** (the dates and a reply-to-approve option for a discount or owner use), **maintenance approval** (the item, the cost, approve or ask), **renewal reminder**
+- A reply of "approve" is logged with the date and time in `04-owners/{owner}/comms-log.md`; anything money-related is confirmed in writing before it is acted on
+- **Quarterly owner satisfaction survey** through WhatsApp Surveys (0–10 plus one open question). A score of 6 or lower triggers a call within two business days and goes on the churn-risk list
+- Never send statements, bank details or contracts as chat text
+- Save templates to `04-owners/whatsapp/templates/`
+
+### 10. Export to hello.msg2ai.xyz Portfolio JSON (owners slice)
 Contribute the **owners** block to `10-msg2ai-export/portfolio.json`. Example:
 ```json
 {
@@ -83,6 +92,7 @@ Contribute the **owners** block to `10-msg2ai-export/portfolio.json`. Example:
     "churn_risk_count": 4,
     "owner_helpdesk": {
       "channels": ["sms", "whatsapp", "email"],
+      "whatsapp_owner_notices": true,
       "phone_number": "+1-555-OWN-LINE",
       "human_escalation": "owner-relations@yourcompany.com",
       "ai_ambassador_enabled": true
@@ -116,6 +126,8 @@ On request ("export the owners JSON", "update the msg2ai owners slice"):
 - **DocuSign / PandaDoc** — send and track management agreements
 - **Zoom** — record owner reviews, extract action items via ActionNotes
 - **Canva** — branded statement covers, renewal-pitch decks
+- **WhatsApp Campaigns** (wa-campaigns.com) — owner notices and approvals
+- **WhatsApp Surveys** — quarterly owner satisfaction
 - **AI Ambassador** (ai-ambassador.xyz/vacation-rentals) — owner-facing helpdesk number
 - **hello.msg2ai.xyz** — owner portal, helpdesk routing
 
@@ -125,6 +137,7 @@ On request ("export the owners JSON", "update the msg2ai owners slice"):
 - Receive **work-order history per property** from Housekeeping & Maintenance for the quarterly review
 - Receive **guest review highlights and complaints** from Guest Experience for the quarterly review
 - Receive **comp-set RevPAR** from Marketing & Distribution for renewal pitches
+- Hand off **owner templates** to WhatsApp Campaigns and **owner survey** to WhatsApp Surveys; receive **owner satisfaction results** back
 - Hand off **owner blackout dates** to Reservations
 - Hand off **owner-imposed expense caps** to Housekeeping & Maintenance
 - Hand off **churn-risk list and pipeline status** to the General Manager
