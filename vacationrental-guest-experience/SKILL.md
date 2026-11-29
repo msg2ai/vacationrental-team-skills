@@ -89,7 +89,7 @@ Know what guests are saying, not just what they're starring.
 - T+5 day NPS survey (T+1 for stays under 3 nights): **WhatsApp Survey first** (0–10 quick replies plus one open question), SMS or email only for guests without a WhatsApp opt-in. Build the survey and the send plan in sections 10 and 11
 - Add a **mid-stay check-in** (arrival day +1 for stays of 3+ nights): "How is everything so far?" 1–5; a 1 to 2 alerts a person at once, before it becomes a review
 - Add a **cleanliness check** at T+1 and feed "no" answers to Housekeeping & Maintenance as work orders
-- Output the monthly NPS report: score by property, score by market, score by group composition, top themes (positive + negative)
+- Output the monthly NPS report: score by property, score by market, score by group composition, top themes (positive + negative), with the **number of responses and the response rate** behind every score, WhatsApp opt-out rate, and open detractors with their age
 - Close the loop on every detractor: a person calls, the issue is logged, and the status (open or closed) is on the report
 - Surface the negative-theme list to Housekeeping & Maintenance and Marketing & Distribution
 - Hand the cohort report to the GM for the monthly briefing

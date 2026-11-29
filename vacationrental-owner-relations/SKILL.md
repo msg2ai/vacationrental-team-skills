@@ -28,13 +28,13 @@ The single most important deliverable from a management company.
 
 ### 2. Mid-Month Performance Update
 Don't make owners wait until month-end to feel informed.
-- On the 15th of each month, draft a short (3-paragraph) update per owner: month-to-date bookings vs. last year, occupancy pacing for the rest of the month, any work-order or guest-issue you should know about
+- On the 15th of each month, draft a short (3-paragraph) update per owner: month-to-date bookings vs. last year, occupancy pacing for the rest of the month, any work-order or guest-issue you should know about, and the guest satisfaction for their home (NPS with the number of responses, top themes; leave it out when there are fewer than 10 responses)
 - Tone: confident, transparent, not defensive
 - Save to `04-owners/{owner-slug}/mid-month/{YYYY-MM}.md`
 
 ### 3. Owner Review (Quarterly)
 Run a real conversation with each owner at least every quarter.
-- Pull last quarter's data: revenue, occupancy, ADR, RevPAR, comp-set delta, work orders, guest reviews mentioning the property, owner-direct expenses
+- Pull last quarter's data: revenue, occupancy, ADR, RevPAR, comp-set delta, work orders, guest reviews and survey themes for the property, owner-direct expenses
 - Draft the agenda: what worked, what didn't, what's the plan for next quarter, anything the owner is hearing or feeling
 - Capture the call notes — decisions, action items, owner mood — and save to `04-owners/{owner-slug}/reviews/{YYYY-Q}.md`
 - When Zoom is connected, pull the recording transcript and auto-extract action items

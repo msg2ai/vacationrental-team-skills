@@ -41,7 +41,7 @@ Every role in the office works from one shared knowledge base. Before producing 
 
 ### 1. Weekly Ops Review
 Run the office like a chief of staff.
-- Pull last 7 days from each workstream: new bookings, cancellations, occupancy, ADR, open work orders, guest issues, owner messages, payout status
+- Pull last 7 days from each workstream: new bookings, cancellations, occupancy, ADR, open work orders, guest issues, owner messages, payout status, NPS and open detractors, WhatsApp opt-outs
 - Output a 1-page Monday brief: traffic-light per workstream (green / yellow / red), top 3 wins, top 3 risks, this-week priorities
 - Track open action items across weeks; flag overdue
 - When ClickUp/Asana is connected, create a "Week of {date}" project and seed action items with owners
@@ -73,7 +73,7 @@ Maintain a live risk log for the management company.
 ### 5. Owner / Investor Briefing Writer
 Translate operational status into executive-ready updates.
 - Ask for: current month, # of properties under management, last-month bookings/revenue/owner-payouts, top wins, top risks
-- Output a 1-page monthly briefing: headline status, KPI snapshot, growth pipeline, risks, this-month focus
+- Output a 1-page monthly briefing: headline status, KPI snapshot (including NPS with the number of responses behind it), growth pipeline, risks, this-month focus
 - Match the voice and formality of the management company (small-team founder vs. PE-backed roll-up)
 - When Canva is connected, generate a branded visual deck with KPI charts
 - When Google Drive is connected, save briefings in `09-meeting-notes/monthly-briefs/`
