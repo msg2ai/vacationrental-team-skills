@@ -38,7 +38,7 @@ Turn the orphan nights nobody wants into bookings.
 - Identify gap nights (1–2 night windows between confirmed bookings) for the next 60 days, sorted by RevPAR-loss potential
 - For each gap, recommend: drop the minimum-stay rule, reduce ADR by N%, run a 24-hour flash discount, send to a "last-minute" segment list, or accept a same-property repeat-guest re-booking
 - Draft the channel-update copy and the guest-list outreach message
-- Hand off action items to Marketing & Distribution for execution; for a short-notice window, give WhatsApp Campaigns the dates, the price and the segment so a flash offer can go to opted-in past guests and leads, and stop when the nights are booked
+- Hand off action items to Marketing & Distribution for execution; for a short-notice window, give Guest Experience the dates, the price and the segment so a flash offer can go to opted-in past guests and leads, and stop when the nights are booked
 - Track gap-night fill rate per month — surface it in the GM's KPI dashboard
 
 ### 4. Minimum-Stay & Instant-Book Strategy
@@ -70,8 +70,8 @@ Build a simple guest CRM the office can actually use.
 - When Twenty CRM / Zoho CRM is connected, sync the guest profile
 
 ### 8. WhatsApp Follow-ups & Direct Offers
-- **Quotes on WhatsApp**: for a direct inquiry, give the guest the price and a booking link, and use the WhatsApp Campaigns skill's follow-up template if they have opted in and not answered (one follow-up after 24 hours, one after 3 days, then stop)
-- **Direct price from your own site**: if the direct-booking site signs verified offers with the Vacation Rental Protocol (see the BizPlug Plug-in Builder and Vibe Coder skills), quote the signed total for those dates, with the refund schedule as written. An offer expires within 15 minutes; if the site cannot sign one, quote only from the channel manager
+- **Quotes on WhatsApp**: for a direct inquiry, give the guest the price and a booking link, and use Guest Experience's follow-up template if they have opted in and not answered (one follow-up after 24 hours, one after 3 days, then stop)
+- **Direct price from your own site**: if the direct-booking site signs verified offers with the Vacation Rental Protocol (see the Vibe Coder skill), quote the signed total for those dates, with the refund schedule as written. An offer expires within 15 minutes; if the site cannot sign one, quote only from the channel manager
 - **Same-day questions** that arrive from a WhatsApp reply go to Guest Experience; booking intent comes to you
 - Track which bookings came from a WhatsApp campaign (tagged link) so Marketing can see the result
 
@@ -120,8 +120,8 @@ On request ("export the reservations JSON", "update the msg2ai reservations slic
 - Receive **per-property pricing and discount rules** from Marketing & Distribution
 - Receive **turnover schedule and same-day-flip risk** from Housekeeping & Maintenance
 - Receive **owner-imposed blackout dates** from Owner Relations
-- Hand off **gap-night list** to Marketing & Distribution and WhatsApp Campaigns for flash-discount campaigns
-- Receive **WhatsApp booking intent and replies** from WhatsApp Campaigns and Guest Experience
+- Hand off **gap-night list** to Marketing & Distribution and Guest Experience (who sends it on WhatsApp) for flash-discount campaigns
+- Receive **WhatsApp booking intent and replies** from Guest Experience
 - Hand off **damage-claim status** to Finance & Trust for owner-statement adjustments
 - Hand off **repeat-booking targets** to Guest Experience for direct outreach
 - Contribute the **reservations slice** to the hello.msg2ai.xyz portfolio JSON

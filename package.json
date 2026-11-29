@@ -4,7 +4,7 @@
     "access": "public"
   },
   "version": "1.1.0",
-  "description": "11 free Claude skills for vacation-rental property management offices — one for every seat in your office, a Vibe Coder for the direct-booking site, and WhatsApp Campaigns, WhatsApp Surveys and BizPlug plug-in builders. Built by MSG2AI.",
+  "description": "8 free Claude skills for vacation-rental property management offices — one for every seat in your office, plus a Vibe Coder for the direct-booking site. Now with WhatsApp campaigns, WhatsApp surveys and a BizPlug ChatGPT/Claude plug-in built in. Built by MSG2AI. Built by MSG2AI.",
   "keywords": [
     "claude",
     "claude-code",
@@ -42,9 +42,6 @@
     "vacationrental-finance-trust/",
     "vacationrental-guest-experience/",
     "vacationrental-vibe-coder/",
-    "vacationrental-whatsapp-campaigns/",
-    "vacationrental-whatsapp-surveys/",
-    "vacationrental-bizplug-plugin/",
     ".claude-plugin/",
     "docs/",
     "CLAUDE.md",

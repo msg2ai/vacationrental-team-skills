@@ -81,8 +81,8 @@ Treat your cleaners like the most important vendor on the list — because they 
 ### 10. WhatsApp Checks & House Guide
 - **Cleaner "ready for guest" check**: after each turnover, the cleaner answers a WhatsApp Survey (yes or needs attention, with a photo and a reason). "Needs attention" opens a work order and holds the check-in message until fixed
 - **Guest cleanliness check** at T+1: a "no" from a guest, with a photo, opens a work order and goes into the cleaner's performance record
-- **No check-in message for a red readiness card.** Tell WhatsApp Campaigns so the T-1 message waits
-- **House guide for the concierge**: write, per home, how the stove, grill, washer, dryer, hot tub, thermostat, TV and trash and recycling work, in plain steps. Hand it to Guest Experience and the BizPlug Plug-in Builder. **Never include door codes, alarm codes or Wi-Fi passwords**
+- **No check-in message for a red readiness card.** Tell Guest Experience so the T-1 message waits
+- **House guide for the concierge**: write, per home, how the stove, grill, washer, dryer, hot tub, thermostat, TV and trash and recycling work, in plain steps. Hand it to Guest Experience and the Vibe Coder (for the plug-in). **Never include door codes, alarm codes or Wi-Fi passwords**
 - Save to `06-housekeeping-maintenance/house-guides/{property-slug}.md`
 
 ### 11. Export to hello.msg2ai.xyz Portfolio JSON (housekeeping slice)
@@ -134,8 +134,8 @@ On request ("export the housekeeping JSON"):
 - Receive **check-in / check-out windows** from Reservations
 - Receive **owner-imposed expense caps** from Owner Relations
 - Hand off **same-day-flip risk list** to Reservations and Guest Experience
-- Hand off **house guides** to Guest Experience and the BizPlug Plug-in Builder; **red-readiness holds** to WhatsApp Campaigns
-- Receive **cleaner and guest cleanliness results** from WhatsApp Surveys
+- Hand off **house guides** to Guest Experience and the Vibe Coder (for the plug-in); **red-readiness holds** to Guest Experience
+- Receive **cleaner and guest cleanliness results** from Guest Experience (WhatsApp surveys)
 - Hand off **work-order owner-charges** to Finance & Trust for the owner statement
 - Hand off **post-deep-clean window** to Marketing & Distribution (for re-shoots)
 - Hand off **severity-1 alerts** to the General Manager

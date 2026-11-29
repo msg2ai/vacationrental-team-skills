@@ -75,9 +75,9 @@ Run the new-owner sales pipeline.
 ### 9. WhatsApp Owner Notices & Satisfaction
 Owners read WhatsApp. Keep it useful, short and consented.
 - Get each owner's WhatsApp opt-in and preferred channel in the owner record. Without it, use email
-- Templates (written here, approved and sent by WhatsApp Campaigns): **statement ready** (a summary line and the link to the statement, never the numbers in a broadcast), **vacancy window** (the dates and a reply-to-approve option for a discount or owner use), **maintenance approval** (the item, the cost, approve or ask), **renewal reminder**
+- Templates (written here; Guest Experience gets them approved and sent): **statement ready** (a summary line and the link to the statement, never the numbers in a broadcast), **vacancy window** (the dates and a reply-to-approve option for a discount or owner use), **maintenance approval** (the item, the cost, approve or ask), **renewal reminder**
 - A reply of "approve" is logged with the date and time in `04-owners/{owner}/comms-log.md`; anything money-related is confirmed in writing before it is acted on
-- **Quarterly owner satisfaction survey** through WhatsApp Surveys (0–10 plus one open question). A score of 6 or lower triggers a call within two business days and goes on the churn-risk list
+- **Quarterly owner satisfaction survey** through Guest Experience's WhatsApp survey flow (0–10 plus one open question). A score of 6 or lower triggers a call within two business days and goes on the churn-risk list
 - Never send statements, bank details or contracts as chat text
 - Save templates to `04-owners/whatsapp/templates/`
 
@@ -137,7 +137,7 @@ On request ("export the owners JSON", "update the msg2ai owners slice"):
 - Receive **work-order history per property** from Housekeeping & Maintenance for the quarterly review
 - Receive **guest review highlights and complaints** from Guest Experience for the quarterly review
 - Receive **comp-set RevPAR** from Marketing & Distribution for renewal pitches
-- Hand off **owner templates** to WhatsApp Campaigns and **owner survey** to WhatsApp Surveys; receive **owner satisfaction results** back
+- Hand off **owner templates and the owner survey** to Guest Experience (consent, approval, sending, results); receive **owner satisfaction results** back
 - Hand off **owner blackout dates** to Reservations
 - Hand off **owner-imposed expense caps** to Housekeeping & Maintenance
 - Hand off **churn-risk list and pipeline status** to the General Manager

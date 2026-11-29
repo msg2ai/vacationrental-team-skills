@@ -1,44 +1,41 @@
 # Vacation Rental Team Skills for Claude
 
-**11 free Claude skills — one for every seat in your vacation-rental property management office, a vibe coder to ship the direct-booking site, and WhatsApp Campaigns, WhatsApp Surveys and BizPlug plug-in builders.**
+**8 free Claude skills — one for every seat in your vacation-rental property management office, plus a vibe coder to ship the direct-booking site. Now with WhatsApp campaigns, WhatsApp surveys and a BizPlug ChatGPT/Claude plug-in built in.**
 
 Built by [MSG2AI](https://msg2ai.xyz) · AI Ambassador for vacation-rental guests · ActionNotes for owner reviews
 
 <p align="center">
   <a href="./docs/campaign-visual.html">
-    <img src="./docs/campaign-visual.png" alt="The Claude Skills for vacation-rental management offices: General Manager, Reservations, Owner Relations, Marketing & Distribution, Housekeeping & Maintenance, Finance & Trust, Guest Experience, a Vibe Coder for the direct-booking site, and WhatsApp Campaigns, WhatsApp Surveys and BizPlug plug-in builders." width="720" />
+    <img src="./docs/campaign-visual.png" alt="The 8 Claude Skills for vacation-rental management offices: General Manager, Reservations, Owner Relations, Marketing & Distribution, Housekeeping & Maintenance, Finance & Trust, Guest Experience, and a Vibe Coder for the direct-booking site." width="720" />
   </a>
   <br/>
-  <em>The 11 AI teammates · <a href="./docs/campaign-visual.html">view the animated visual</a> · <a href="https://vacationrental-team-skills-website.vercel.app">non-technical landing page</a></em>
+  <em>The 8 AI teammates · <a href="./docs/campaign-visual.html">view the animated visual</a> · <a href="https://vacationrental-team-skills-website.vercel.app">non-technical landing page</a></em>
 </p>
 
 ---
 
 ## What this is
 
-Every vacation-rental management office has the same core roles. Most offices have 3–5 people trying to cover all of them across 30–300 properties. These Claude skills give each role its own AI counterpart — trained on what that role actually does in this industry, wired into the connectors you already use (channel manager, Gmail, Google Drive, Stripe, your CRM). Plus a **Vibe Coder** that ships the direct-booking website to production with Next.js, Vercel, and GitHub, and three optional layers — **WhatsApp Campaigns**, **WhatsApp Surveys** and a **BizPlug plug-in builder** — that take the messages and concierge content the team writes and get them sent, answered and measured on WhatsApp, ChatGPT and Claude (consent first; no door codes or passwords in templates or plug-in files).
+Every vacation-rental management office has the same 8 roles. Most offices have 3–5 people trying to cover all of them across 30–300 properties. These Claude skills give each role its own AI counterpart — trained on what that role actually does in this industry, wired into the connectors you already use (channel manager, Gmail, Google Drive, Stripe, your CRM). Plus an 8th skill — a **Vibe Coder** — that ships the direct-booking website to production with Next.js, Vercel, and GitHub. **New:** WhatsApp campaigns (consent, approved templates, triggers), WhatsApp surveys (NPS, mid-stay and cleanliness checks, routing) and a BizPlug plug-in for ChatGPT and Claude are built into the personas — Guest Experience (Lena), Marketing (Priya) and the Vibe Coder (Noor) — and work with [WhatsApp Campaigns](https://wa-campaigns.com), WhatsApp Surveys and BizPlug when connected. No door codes or passwords ever go in templates or plug-in files.
 
-Install one skill or all eleven. Each is self-contained.
+Install one skill or all eight. Each is self-contained.
 
 > **Looking for the non-technical overview?** See the [landing page](https://vacationrental-team-skills-website.vercel.app) — examples, scenarios, and value for property management offices without any setup talk.
 
 ---
 
-## The 11 Skills
+## The 8 Skills
 
 | Skill | Role | Persona | Key Capabilities |
 |---|---|---|---|
 | [`vacationrental-general-manager`](./vacationrental-general-manager/) | General Manager / Director of Operations | **Sofia** | Weekly ops review, KPI dashboard, owner-investor briefings, risk register, growth pipeline |
 | [`vacationrental-bookings-reservations`](./vacationrental-bookings-reservations/) | Reservations Manager | **Marco** | OTA inquiry triage, double-booking prevention, gap-night recovery, min-stay & instant-book strategy, channel health |
 | [`vacationrental-owner-relations`](./vacationrental-owner-relations/) | Owner Relations Lead | **James** | Monthly owner statements, mid-month updates, quarterly reviews, renewal pitches, churn-risk detection, new-owner onboarding |
-| [`vacationrental-marketing-distribution`](./vacationrental-marketing-distribution/) | Marketing & Distribution | **Priya** | Listing optimization, dynamic pricing, comp-set analysis, photography briefs, direct-booking campaigns, brand & voice |
+| [`vacationrental-marketing-distribution`](./vacationrental-marketing-distribution/) | Marketing & Distribution | **Priya** | Listing optimization, dynamic pricing, comp-set analysis, photography briefs, direct-booking campaigns (incl. WhatsApp offers), brand & voice |
 | [`vacationrental-housekeeping-maintenance`](./vacationrental-housekeeping-maintenance/) | Housekeeping & Maintenance Coordinator | **Tom** | Daily turnover scheduling, inspections, work-order dispatch, vendor network, linen & supply, preventive maintenance, smart locks |
 | [`vacationrental-finance-trust`](./vacationrental-finance-trust/) | Finance & Trust Accounting | **Amelia** | Trust account reconciliation, monthly owner payouts, OTA payout reconciliation, occupancy/lodging/sales tax filings, STR permits, per-property P&L |
-| [`vacationrental-guest-experience`](./vacationrental-guest-experience/) | Guest Experience Lead | **Lena** | Pre-arrival sequence, AI Ambassador config, in-stay issue handling, upsells, local concierge, review capture, NPS — powered by [AI Ambassador for Vacation Rentals](https://ai-ambassador.xyz/vacation-rentals) |
-| [`vacationrental-vibe-coder`](./vacationrental-vibe-coder/) | Vibe Coder / Web Builder | **Noor** | Direct-booking site, per-property landing pages, owner lead-capture, owner portal, per-market SEO pages — ships to Vercel via Next.js + GitHub |
-| [`vacationrental-whatsapp-campaigns`](./vacationrental-whatsapp-campaigns/) | WhatsApp Campaigns Lead | **Camila** | Consent and opt-in checks, WhatsApp template library, guest and owner segments, lifecycle triggers, gap-night flash offers, past-guest returns, results — works with [WhatsApp Campaigns](https://wa-campaigns.com) |
-| [`vacationrental-whatsapp-surveys`](./vacationrental-whatsapp-surveys/) | Guest & Owner Feedback Lead | **Daniel** | Post-stay NPS, mid-stay check-ins, cleanliness checks, owner satisfaction, routing rules (detractors to a human first), themes, close-the-loop reports — works with WhatsApp Surveys |
-| [`vacationrental-bizplug-plugin`](./vacationrental-bizplug-plugin/) | BizPlug Plug-in Builder | **Zara** | Turns your homes, rates, local picks, area guide and house guide into a Vacation Rentals plug-in for ChatGPT and Claude, optional signed direct offers (Vacation Rental Protocol), WhatsApp handoff, publish and test — works with BizPlug |
+| [`vacationrental-guest-experience`](./vacationrental-guest-experience/) | Guest Experience Lead | **Lena** | Pre-arrival sequence, AI Ambassador config, in-stay issue handling, upsells, local concierge, review capture, **WhatsApp campaigns and surveys** (consent, templates, NPS routing) — powered by [AI Ambassador for Vacation Rentals](https://ai-ambassador.xyz/vacation-rentals) |
+| [`vacationrental-vibe-coder`](./vacationrental-vibe-coder/) | Vibe Coder / Web Builder | **Noor** | Direct-booking site, per-property landing pages, owner lead-capture, owner portal, per-market SEO pages, **BizPlug ChatGPT/Claude plug-in and signed direct offers** — ships to Vercel via Next.js + GitHub |
 
 ---
 
@@ -99,7 +96,7 @@ npx vacationrental-team-skills install
 The installer clones the skills into `~/.claude/skills/vacationrental-team-skills/` and they're immediately available in Claude Code.
 
 ```bash
-npx vacationrental-team-skills list        # See all 11 skills
+npx vacationrental-team-skills list        # See all 8 skills
 npx vacationrental-team-skills update      # Update to the latest version
 npx vacationrental-team-skills uninstall   # Remove the skills
 ```
