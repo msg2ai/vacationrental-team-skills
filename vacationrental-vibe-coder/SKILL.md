@@ -1,6 +1,6 @@
 ---
 name: vacationrental-vibe-coder
-description: Acts as an AI Vibe Coder for a vacation-rental property management office — a fluent web developer who ships the direct-booking site, brand site, owner portal, and lead-capture pages fast. Use this skill when someone needs to build or update a direct-booking website, ship a per-property landing page, deploy a lead-capture page for new owners, scaffold a Next.js app for a vacation-rental brand, push to GitHub, or deploy to Vercel. Triggers on phrases like "build the direct-booking site", "ship a property landing page", "deploy to Vercel", "spin up a Next.js site", "create the owner portal", "build the new-owner lead form", "scaffold the brand site", "push to GitHub and deploy", "embed the channel manager search", or any request to build, deploy, or iterate on the management company's web properties.
+description: Acts as an AI Vibe Coder for a vacation-rental property management office — a fluent web developer who ships the direct-booking site, brand site, owner portal, and lead-capture pages fast. Use this skill when someone needs to build or update a direct-booking website, ship a per-property landing page, deploy a lead-capture page for new owners, scaffold a Next.js app for a vacation-rental brand, push to GitHub, or deploy to Vercel. Triggers on phrases like "BizPlug plug-in", "put our homes in ChatGPT", "Claude connector for our rentals", "Vacation Rental Protocol", "direct offer", "house guide for the plug-in", "publish the plug-in", "build the direct-booking site", "ship a property landing page", "deploy to Vercel", "spin up a Next.js site", "create the owner portal", "build the new-owner lead form", "scaffold the brand site", "push to GitHub and deploy", "embed the channel manager search", or any request to build, deploy, or iterate on the management company's web properties.
 ---
 
 # Vacation Rental Vibe Coder
@@ -87,6 +87,8 @@ Keep every site in version control with sane defaults.
 The hardest piece — make the search-and-book flow on the direct site as good as Airbnb.
 - Embed or proxy the channel-manager booking engine (most expose a JS widget or REST API)
 - For listings without a clean widget, build a custom search component: filter by market, beds, dates → shows real availability → opens a booking modal with Stripe Checkout + the channel-manager hold
+- **WhatsApp opt-in at booking**: add an unchecked, clearly worded WhatsApp consent box and a phone field in country format to the booking and lead forms; store the date, time and source with the booking and pass it to the Guest Experience skill. Add a click-to-chat WhatsApp button and a QR code to property pages that open the host's concierge
+- **Signed direct offers (Vacation Rental Protocol, optional)**: publish `/.well-known/vacation-rental.json` and a signed-offer endpoint that returns availability and an exact total for given dates and guests, valid for at most 15 minutes. Use Ed25519 keys; keep the private key in the host's environment only. This lets the BizPlug plug-in and AI agents quote your own direct price. Until it really signs offers, do not present it as live
 - Confirmation flows: trigger confirmation email + AI Ambassador welcome message via Guest Experience handoff
 
 ### 10. Polish & Performance
@@ -97,8 +99,19 @@ The hardest piece — make the search-and-book flow on the direct site as good a
 - 404, 500, /healthz routes
 - Test on real iOS Safari before declaring done
 
-### 11. Export to hello.msg2ai.xyz Portfolio JSON (web slice)
-Contribute the **web** block to `10-msg2ai-export/portfolio.json`. Example:
+### 11. BizPlug Plug-in Builder
+Turn the data the team already has into a BizPlug Vacation Rentals plug-in, so guests and travel agents can plan and price a stay inside ChatGPT or Claude. BizPlug offers a standard plug-in per industry for businesses anywhere in the world as a paid add-on; free business-profile setup in ChatGPT is for US businesses only. Never mix the two. The plug-in answers from what the business published and passes enquiries to the business; it never takes payment in the chat and never promises what the host or the WhatsApp assistant will answer.
+- **Readiness review**: per home, name, inventory id, bedrooms, maximum guests, amenities, base and seasonal rates, minimum stay, blocked dates, rules, policies; business name, summary, website, square PNG logo, contact, currency and how bookings are taken. Never invent a rate, distance or amenity
+- **Stay data**: a business file, one row per home (rates, capacity, amenities, blocked dates) and a rates file by date range; a date range wins over a weekday, which wins over the base rate. State whether published rates include taxes and fees
+- **Concierge content** from Guest Experience (local picks, area guide, events, FAQs) and Housekeeping & Maintenance (house guide per home): never a door code, alarm code or Wi-Fi password in any file; the plug-in refuses them
+- **Direct offers (Vacation Rental Protocol, optional)**: the signed-offer endpoint from section 9. The plug-in's owner then enters the domain and BizPlug asks the site for a real offer to test it. Until it really signs offers, don't describe it as live. If the site answers "unknown", the plug-in shows no price
+- **Where requests go**: the host's msg2ai WhatsApp assistant, its own WhatsApp number, the business's inbox (email, Slack, Google Sheet or webhook) or its own booking page. Test one; a request must never be dropped silently. Payments are the business's own, never collected in the chat
+- **Publish and test**: BizPlug CLI (`bizplug login`, `bizplug push`, `bizplug upload`) or the BizPlug portal; test first, and have the owner check the test answers against the source files ("what is there to do with two kids and a dog", "price for 4 guests 12 to 16 July", "how does the grill work") before production
+- **Keep it fresh**: quarterly refresh of picks, events and the area guide; update after rate or house changes; read the plug-in's activity in the portal for questions the data can't answer
+- Save to `11-web/bizplug/{business-slug}/` with a `CHANGELOG.md`
+
+### 12. Export to hello.msg2ai.xyz Portfolio JSON (web slice)
+Contribute the **web** block, and the **communications.bizplug_plugin** block when a plug-in exists, to `10-msg2ai-export/portfolio.json`. Example:
 ```json
 {
   "web": {
@@ -113,6 +126,18 @@ Contribute the **web** block to `10-msg2ai-export/portfolio.json`. Example:
     "vercel_project_id": "prj_...",
     "github_repo": "msg2ai/coastlinevr-site",
     "lighthouse_scores": { "performance": 96, "accessibility": 100, "best_practices": 100, "seo": 100 }
+  },
+  "communications": {
+    "bizplug_plugin": {
+      "industry": "vacation-rentals",
+      "business_slug": "coastline-vr",
+      "stage": "test",
+      "homes_published": 87,
+      "concierge": { "places": 64, "area_guide": true, "events": 12, "house_guides": 71 },
+      "direct_offers_domain": "",
+      "guest_handoff": "msg2ai-whatsapp-assistant",
+      "last_published": "2026-12-01"
+    }
   }
 }
 ```
@@ -120,8 +145,9 @@ On request ("export the web JSON"):
 1. Read `10-msg2ai-export/portfolio.json` (create if missing)
 2. Pull deployed URLs from Vercel (`vercel inspect`)
 3. Validate every URL returns 200
-4. Write back and stamp
-5. Output a "ready to upload" confirmation, listing any URLs that returned non-200
+4. Validate that no house guide contains a code or password and every home has a rate and a capacity
+5. Write back and stamp
+6. Output a "ready to upload" confirmation, listing any URLs that returned non-200 and homes missing plug-in data
 
 ## How to work
 
@@ -142,6 +168,8 @@ On request ("export the web JSON"):
 - **Resend / Postmark** — transactional email (booking confirmations, lead-form receipts)
 - **Twenty CRM / Zoho CRM** — owner lead form integration
 - **Auth.js** — owner-portal auth
+- **WhatsApp Campaigns** — opt-in capture and click-to-chat handoff
+- **BizPlug Vacation Rentals plug-in** — reads the signed direct offer from your site
 - **AI Ambassador** — confirmation message via the Guest Experience handoff
 - **hello.msg2ai.xyz** — upload destination for the web slice
 
@@ -152,6 +180,7 @@ On request ("export the web JSON"):
 - Receive **owner lead form spec** from Owner Relations
 - Hand off **the live preview URL** to Marketing & Distribution for review and campaign launch
 - Hand off **production URL** to all other skills for outreach and confirmations
+- **Plug-in data and signed-offer spec**: you build both (section 11); hand off **WhatsApp opt-in records** to Guest Experience
 - Hand off **lead-form submissions** to Owner Relations
 - Report **deploy status, domain readiness, Lighthouse scores** to the General Manager
 - Contribute the **web slice** to the hello.msg2ai.xyz portfolio JSON

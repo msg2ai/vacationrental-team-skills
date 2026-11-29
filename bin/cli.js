@@ -34,7 +34,7 @@ function getSkillsDir() {
 function printBanner() {
   console.log("");
   console.log("  Vacation Rental Team Skills for Claude");
-  console.log("  8 skills — one for every seat in your property mgmt office, plus a Vibe Coder for the direct-booking site");
+  console.log("  8 skills — one for every seat in your property mgmt office, plus a Vibe Coder, now with WhatsApp campaigns, surveys and a BizPlug plug-in built in");
   console.log("  Built by MSG2AI — https://msg2ai.xyz");
   console.log("");
 }

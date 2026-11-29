@@ -27,6 +27,7 @@ The `.claude-plugin/plugin.json` manifest points `"skills": "./"` at the repo ro
 
 - Skill names use the pattern `vacationrental-<role>` (e.g., `vacationrental-general-manager`).
 - Every skill references Claude connectors (Gmail, Google Calendar, Google Drive, Zoho CRM) but none depend on them — they're optional accelerators.
+- WhatsApp campaigns and surveys live inside the Guest Experience skill (sections 10 and 11), with promotions in Marketing & Distribution (section 9) and the BizPlug plug-in builder inside the Vibe Coder (section 11). They work with WhatsApp Campaigns (wa-campaigns.com), WhatsApp Surveys and BizPlug when connected, and otherwise produce the same specs as files. Guest Experience and the Vibe Coder contribute the `communications` slice of the portfolio JSON. Keep the WhatsApp consent rules (opt-in, approved templates, STOP, quiet hours) and "no door codes or passwords in plug-in files or templates" intact when editing. Personas stay at eight; do not split these into new skills, because the campaign visual and installer list are built around eight.
 - The `vacationrental-guest-experience` skill is unique: it references the AI Ambassador product (ai-ambassador.xyz/vacation-rentals) that is not part of this repo.
 - `package.json` `files` array controls what ships to npm — every skill folder and `.claude-plugin/` must be listed there.
 

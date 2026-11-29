@@ -78,7 +78,14 @@ Treat your cleaners like the most important vendor on the list — because they 
 - Surface coaching opportunities ("Maria's last 4 inspections all flagged the master bathroom mirror — let's add it to her checklist")
 - For cleaner shortages, draft the recruiting flyer and craigslist/Facebook-jobs posting
 
-### 10. Export to hello.msg2ai.xyz Portfolio JSON (housekeeping slice)
+### 10. WhatsApp Checks & House Guide
+- **Cleaner "ready for guest" check**: after each turnover, the cleaner answers a WhatsApp Survey (yes or needs attention, with a photo and a reason). "Needs attention" opens a work order and holds the check-in message until fixed
+- **Guest cleanliness check** at T+1: a "no" from a guest, with a photo, opens a work order and goes into the cleaner's performance record
+- **No check-in message for a red readiness card.** Tell Guest Experience so the T-1 message waits
+- **House guide for the concierge**: write, per home, how the stove, grill, washer, dryer, hot tub, thermostat, TV and trash and recycling work, in plain steps. Hand it to Guest Experience and the Vibe Coder (for the plug-in). **Never include door codes, alarm codes or Wi-Fi passwords**
+- Save to `06-housekeeping-maintenance/house-guides/{property-slug}.md`
+
+### 11. Export to hello.msg2ai.xyz Portfolio JSON (housekeeping slice)
 Contribute the **housekeeping_maintenance** block. Example:
 ```json
 {
@@ -119,6 +126,7 @@ On request ("export the housekeeping JSON"):
 - **ClickUp / Asana** — work-order tracking with status, owner, due-date
 - **Twenty CRM / Zoho CRM** — vendor records and scoring
 - **Firecrawl** — research local trades and supplies for new markets
+- **WhatsApp Surveys** — cleaner and guest cleanliness checks
 - **AI Ambassador** — guest "we're getting it perfect for you" pre-arrival messages
 - **hello.msg2ai.xyz** — upload destination for the housekeeping slice
 
@@ -126,6 +134,8 @@ On request ("export the housekeeping JSON"):
 - Receive **check-in / check-out windows** from Reservations
 - Receive **owner-imposed expense caps** from Owner Relations
 - Hand off **same-day-flip risk list** to Reservations and Guest Experience
+- Hand off **house guides** to Guest Experience and the Vibe Coder (for the plug-in); **red-readiness holds** to Guest Experience
+- Receive **cleaner and guest cleanliness results** from Guest Experience (WhatsApp surveys)
 - Hand off **work-order owner-charges** to Finance & Trust for the owner statement
 - Hand off **post-deep-clean window** to Marketing & Distribution (for re-shoots)
 - Hand off **severity-1 alerts** to the General Manager
